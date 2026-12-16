@@ -1,0 +1,49 @@
+{
+ "batch": "long-document-v1",
+ "dataset_version": "sample-long-48-pages",
+ "denominator": 11,
+ "failures": [],
+ "generated_by": "eval/fineprint/run.py",
+ "measured": {
+  "billing_units_120_pages": 3,
+  "billing_units_48_pages": 1,
+  "checks": 4,
+  "checks_passed": 4,
+  "expected_findings": 7,
+  "expected_findings_shown": 7,
+  "invented_quotes_shown": 0,
+  "model_page_calls_after_correction": 0,
+  "model_page_calls_first_review": 47,
+  "pages": 48,
+  "pages_read": 47,
+  "recognition_pages_first_review": 1
+ },
+ "met": {
+  "end_to_end": true,
+  "per_document_unit": true,
+  "rules_only_after_correction": true
+ },
+ "notes": "Simulated model in noisy mode (seeded). Costs are recorded per page with the toolkit's cost ledger (kind 'model' = one call per read page, 'recognition' = one scanned page). Prices are design examples; this run measures units, not money.",
+ "per_class": {
+  "document_checks": {
+   "correct": 4,
+   "n": 4,
+   "rate": 1.0
+  },
+  "expected_findings": {
+   "correct": 7,
+   "n": 7,
+   "rate": 1.0
+  }
+ },
+ "product": "fineprint",
+ "rule_version": "fineprint-rules-1.1.1",
+ "sample_source": "one fictional 48-page sample (decisionkit/fineprint/samples.py, 'long')",
+ "simulated_model": true,
+ "targets": {
+  "end_to_end": "P12.1: one long document end to end",
+  "per_document_unit": "P11.1: one document up to 50 pages is one unit",
+  "rules_only_after_correction": "P9.7: after a correction only rules rerun"
+ },
+ "undecidable": 0
+}

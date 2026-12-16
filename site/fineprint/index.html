@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine Print</title>
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+  .reader .doc { max-height: 75vh; }
+  .doc mark.hit { outline: 2px solid var(--accent); }
+  .clause { width: 100%; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); cursor: pointer; display: block; }
+  .clause.selected { border-color: var(--accent); }
+  .clause .head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .clause .where { font-size: 13px; color: var(--muted); }
+  .clause .orig { font-family: Georgia, serif; font-size: 14px; border-left: 3px solid var(--line); padding-left: 8px; margin: 6px 0; }
+  .clause dl { margin: 4px 0; }
+  .register { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .register th, .register td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp td, .cmp th { border-top: 1px solid var(--line); padding: 6px; vertical-align: top; }
+  .cmp .q { font-family: Georgia, serif; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  textarea { width: 100%; min-height: 120px; font: 14px ui-monospace, Menlo, Consolas, monospace; }
+  .changes li { margin: 2px 0; }
+  .card .asks { margin: 4px 0 0 18px; padding: 0; }
+  @media (min-width: 900px) { .cards-pane { max-height: 75vh; overflow: auto; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="hero">
+    <div class="say">
+      <h1>What is hiding in this contract?</h1>
+      <p class="lead">Renewals, fees and deadlines, each with the exact words.</p>
+      <div class="btnrow"><button type="button" data-sample="page4-demo">Read a service contract</button></div>
+      <details class="more"><summary>More examples</summary>
+        <div class="btnrow" role="group" aria-label="Samples">
+          <button type="button" class="secondary" data-sample="gym">Gym membership</button>
+          <button type="button" class="secondary" id="cmp-sample">Compare two versions of a plan</button>
+          <button type="button" class="secondary" data-sample="long">48-page subscription</button>
+          <button type="button" class="secondary" id="batch-sample">Several documents at once</button>
+        </div>
+      </details>
+    </div>
+    <div class="peek" role="img" aria-label="A contract page with one line marked: this agreement renews automatically for another one-year term">
+      <div class="sheet"><i></i><i></i><i style="width: 70%"></i>
+        <mark>This Agreement renews automatically for another one-year term</mark>
+        <i></i><i style="width: 55%"></i></div>
+      <p class="verdict warn">Renews by itself</p>
+    </div>
+  </section>
+
+  <div id="out" aria-live="polite"></div>
+
+  <section class="panel" aria-labelledby="in-h">
+    <h2 id="in-h">Your contract</h2>
+    <form id="own" autocomplete="off">
+      <label for="text">Paste the text (put a line <code>--- page break ---</code> between pages)</label>
+      <textarea id="text" name="text" placeholder="Paste contract text here"></textarea>
+      <div class="row">
+        <label for="file">or choose a file (.txt, .md, .html, or a .png scan)</label>
+        <input type="file" id="file" name="file" accept=".txt,.md,.html,.htm,.png">
+      </div>
+      <details class="more"><summary>Only some pages</summary>
+      <label for="pages">Pages to review (optional, e.g. 1-10)</label>
+      <input id="pages" name="pages" inputmode="numeric" placeholder="all pages">
+      </details>
+      <div class="btnrow"><button type="submit">Review</button></div>
+      <p class="muted small">One document of up to 50 pages is one review unit; longer documents count one unit per 50 pages. Your draft is kept
+        in this browser if a request fails.</p>
+    </form>
+    <details id="batch-own-box">
+      <summary>Review several of your own documents at once (up to 20)</summary>
+      <form id="batch-own" autocomplete="off">
+        <label for="batch-files">Choose several files (.txt, .md, .html, or .png scans)</label>
+        <input type="file" id="batch-files" name="files" multiple accept=".txt,.md,.html,.htm,.png">
+        <label for="batch-text">and/or paste several texts, with a line <code>=== next document ===</code> between documents</label>
+        <textarea id="batch-text" name="texts" placeholder="First document text&#10;=== next document ===&#10;Second document text"></textarea>
+        <div class="btnrow"><button type="submit">Review these documents</button></div>
+      </form>
+    </details>
+  </section>
+
+  <details class="panel proof">
+    <summary id="eval-h">How well it works</summary>
+    <div id="evalbox" aria-live="polite"><p class="muted">Loading the evaluation numbers…</p></div>
+  </details>
+  <details class="panel limits">
+    <summary>What it does and does not do</summary>
+    <p><strong>Fine Print only flags.</strong> It does not judge whether a contract or a clause is valid or
+    enforceable. Signing, cancelling and any dispute are your decision. Clause proposals come from a
+    <span class="sim">simulated model</span>; the program checks each quote against the original text. Scanned pages are read by
+    <span class="sim">simulated recognition</span>.</p>
+  </details>
+</main>
+<script src="/assets/app.js"></script>
+<script src="/fineprint/fineprint.js"></script>
+</body>
+</html>
